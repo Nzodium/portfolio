@@ -110,7 +110,7 @@
     const scr = tex(768, 480, (c, w, h) => {
       const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#ffcf8a'); g.addColorStop(1, '#ff7a2f'); c.fillStyle = g; c.fillRect(0, 0, w, h);
       c.fillStyle = '#5c1b0c'; c.beginPath(); c.arc(w / 2, 205, 72, 0, 7); c.fill(); c.beginPath(); c.ellipse(w / 2, 420, 170, 130, 0, 0, 7); c.fill();
-      rr(c, 40, 366, 470, 76, 14, '#0b1020'); c.fillStyle = '#fff'; c.font = '700 40px Sora, sans-serif'; c.fillText('Interview, 7 min 15', 66, 418);
+      rr(c, 40, 366, 282, 76, 14, '#0b1020'); c.fillStyle = '#fff'; c.font = '700 40px Sora, sans-serif'; c.fillText('EN DIRECT', 66, 418);
     });
     add(tv, new T.PlaneGeometry(1.16, .725), screen(scr), 0, .04, .345).castShadow = false;
     [-.45, .45].forEach(x => add(tv, new T.CylinderGeometry(.04, .03, .2, 16), mat(0xe9eefc, .3, .6), x, -.66, 0));
@@ -194,7 +194,7 @@
   };
   // La vitrine d'abord ; les images attendent la page Réalisations.
   if (size()) { place(0); gl.render(scene, cam); wake(); }
-  const need = () => { if (location.hash === '#realisations') setTimeout(shots, 30); };
+  const need = () => { if (!document.querySelector('[data-view=realisations]').hidden) setTimeout(shots, 30); };
   addEventListener('hashchange', need); need();
 
   const sizer = new ResizeObserver(() => { if (size()) wake(); }); sizer.observe(box);

@@ -58,7 +58,7 @@ nav .btn{min-height:42px;padding:0 18px;margin-left:8px;box-shadow:inset 0 1px 0
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pick button{min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(16,19,28,.75);color:var(--mute);font:600 15px/1.25 Figtree,sans-serif;cursor:pointer}
 .pick button[aria-pressed=true]{background:#fff;color:#0b1020;border-color:#fff}
-.cap{min-height:3.2em;margin:14px 4px 0;color:#d4d9e6}
+.cap{margin:16px 4px 0}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero .txt{padding-bottom:8px}#scene{min-height:330px}.hero{background:radial-gradient(110% 45% at 50% 72%,#1b2c66 0,#0e1530 55%,transparent 100%)}}
 
 /* relief */
@@ -150,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <img class="who" src="img/portrait.jpg" alt="Portrait d'Enzo Tasselli">
       <h1>Enzo Tasselli</h1>
       <p class="job">Communication, partenariats et opérations</p>
-      <p class="lead">Ex-assistant COO chez Tsume Art, éditeur luxembourgeois de statues de collection. J'y ai géré au quotidien les réseaux, le site, les créateurs et la coordination des projets.</p>
+      <p class="lead">Ex-assistant COO chez Tsume Art, éditeur luxembourgeois de statues de collection, en lien direct avec la direction.</p>
       <div class="cta"><a class="btn" href="#contact">Proposer un entretien</a><a class="btn o" href="#cv">Voir mon CV</a></div>
       <p class="ok">Disponible immédiatement, Luxembourg</p>
     </div>
@@ -159,17 +159,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="pick" id="pick" role="group" aria-label="Choisir un projet">
         <button type="button" id="p0" aria-pressed="true">Orelsan</button><button type="button" id="p1" aria-pressed="false">Moselle TV</button><button type="button" id="p2" aria-pressed="false">Maquette du site</button>
       </div>
-      <p class="cap" aria-live="polite"><span id="cap">60 000 figurines pour l'album d'Orelsan : fiches produits, planning et relation avec les fans.</span> <a class="more" href="#realisations">Voir les projets</a></p>
+      <p class="cap" aria-live="polite"><a class="more" id="caplink" href="#orelsan" aria-label="Voir ce projet : Orelsan">Voir ce projet</a></p>
     </div>
   </div></section>
 
   <section><div class="wrap">
     <h2>Ce que je peux prendre en charge chez vous</h2>
+    <p class="lead" style="margin-top:16px">Je l'ai déjà fait dans mon dernier poste.</p>
     <div class="bento">
-      <article class="tilt a bl"><p class="n">7<small>réseaux animés</small></p><h3>Faire vivre une marque en ligne</h3><p class="mute">Instagram, TikTok, YouTube, X, LinkedIn, Facebook et Discord. J'ai aussi géré le site Odoo en français, anglais, allemand et chinois, le SEO et les campagnes e-mail Brevo.</p></article>
+      <article class="tilt a bl"><p class="n">7<small>réseaux animés</small></p><h3>Faire vivre une marque en ligne</h3><p class="mute">Instagram, TikTok, YouTube, X, LinkedIn, Facebook et Discord, avec les campagnes e-mail.</p></article>
       <article class="tilt b"><p class="n">57<small>créateurs</small></p><h3>Trouver les bons créateurs</h3><p class="mute">Sélection sur la France, l'Europe, le Brésil et les USA pour un lancement de gamme.</p></article>
-      <article class="tilt b"><p class="n">4<small>figurines</small></p><h3>Accompagner un lancement</h3><p class="mute">Orelsan × Tsume Art : fiches produits, planning du lancement et réponses aux fans. Au quotidien, Asana, freelances et contrats.</p></article>
-      <article class="tilt a"><p class="n">7:15<small>face caméra</small></p><h3>Représenter l'entreprise</h3><p class="mute">Interview en direct sur Moselle TV, Salon du Jouet de Nuremberg, ouverture Naruto au Parc Spirou, échanges avec des ayants droit comme Bandai Namco, Ubisoft et Sega.</p></article>
+      <article class="tilt b"><p class="n">4<small>langues</small></p><h3>Gérer un site de vente</h3><p class="mute">Contenus en français, anglais, allemand et chinois, et référencement.</p></article>
+      <article class="tilt a"><p class="n">6<small>ayants droit</small></p><h3>Dialoguer avec de grandes licences</h3><p class="mute">J'ai participé aux échanges avec Toei Animation, Bandai Namco, Ubisoft, Sega, Ankama et Rainbow.</p></article>
     </div>
   </div></section>
 
@@ -186,15 +187,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <li><div class="when">Sept. 2025 –<br>déc. 2026</div><div class="tilt">
         <h3>Tsume Art, Luxembourg</h3><p class="r">Assistant COO, communication, partenariats et influence</p>
         <ul>
-          <li><b>Communication :</b> sept réseaux sociaux, site Odoo en quatre langues, SEO, campagnes Brevo.</li>
-          <li><b>Partenariats :</b> lancement des figurines Orelsan, créateurs dont Inoxtag, sélection de 57 créateurs.</li>
-          <li><b>Licences et salons :</b> échanges avec Toei Animation, Bandai Namco, Ubisoft, Sega, Ankama et Rainbow ; lancement de Neon by Tsume à Nuremberg.</li>
-          <li><b>Terrain :</b> statues Naruto au Parc Spirou, présentées aux influenceurs à l'ouverture.</li>
-          <li><b>Opérations :</b> suivi sur Asana, freelances et contrats, en lien direct avec la direction.</li>
-        </ul><p class="mute" style="margin-top:14px">Poste terminé avec la fermeture de l'entreprise.</p></div></li>
+          <li><b>Influence :</b> envois de produits à des créateurs, dont Inoxtag.</li>
+          <li><b>Salons et événements :</b> lancement de Neon by Tsume au Salon du Jouet de Nuremberg, statues Naruto présentées aux influenceurs à l'ouverture au Parc Spirou.</li>
+          <li><b>Opérations :</b> suivi des projets, freelances et contrats.</li>
+        </ul><p class="mute" style="margin-top:14px">Poste terminé avec la fermeture de l'entreprise. <a class="more" href="#realisations">Voir les projets menés</a></p></div></li>
       <li><div class="when">2021 – 2024</div><div class="tilt">
         <h3>ACTA – Pierson &amp; Associés, Metz</h3><p class="r">Chargé de communication et des opérations de ventes aux enchères</p>
-        <ul><li>Organisation de ventes aux enchères et de liquidations judiciaires.</li><li>Photos, vidéos et annonces des biens, réseaux sociaux, refonte du site et newsletters.</li></ul></div></li>
+        <ul><li>Organisation des ventes, dont celles issues de liquidations judiciaires.</li><li>Photos, vidéos et annonces des biens, réseaux sociaux, refonte du site et newsletters.</li></ul></div></li>
       <li><div class="when">2019</div><div class="tilt">
         <h3>Case&amp;Co Immobilier, Italie</h3><p class="r">Stage en communication</p>
         <ul><li>Annonces, visuels, réseaux sociaux et supports imprimés.</li></ul></div></li>
@@ -220,30 +219,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 
 <div class="view" data-view="realisations" data-title="Réalisations · Enzo Tasselli" hidden>
-  <section class="top"><div class="wrap"><h1>Réalisations</h1><p class="lead">Trois projets menés chez Tsume Art, avec mon rôle exact dans chacun.</p></div></section>
+  <section class="top"><div class="wrap"><h1>Réalisations</h1><p class="lead">Trois projets chez Tsume Art, avec mon rôle exact dans chacun.</p></div></section>
   <section style="padding-top:12px"><div class="wrap">
-    <article class="proj"><div class="tilt pic"><img alt="Vinyle et quatre figurines en 3D, illustration"></div><div>
+    <article class="proj" id="orelsan"><div class="tilt pic"><img alt="Vinyle et quatre figurines en 3D, illustration"></div><div>
       <p class="more">Collaboration, novembre 2025</p><h2>Orelsan × Tsume Art</h2>
-      <p>Quatre figurines pour les éditions collector de l'album « La Fuite en avant ».</p>
+      <p>Des figurines pour les éditions collector de l'album « La Fuite en avant ».</p>
       <dl class="nums"><div><dt>figurines produites</dt><dd>60 000</dd></div><div><dt>modèles</dt><dd>4</dd></div></dl>
-      <p><b>Mon rôle :</b> arrivé en septembre 2025, j'ai travaillé sur la phase de lancement : fiches produits, suivi du planning et de la coordination, réponses aux fans sur Discord et en messages privés.</p>
+      <p><b>Mon rôle :</b> la phase de lancement uniquement, avec les fiches produits, le suivi du planning, la coordination et les réponses aux fans sur Discord et en messages privés.</p>
       <p class="mute">Chiffres du projet d'équipe, publiés par <a href="https://www.virgule.lu/luxembourg/cette-entreprise-luxembourgeoise-a-fabrique-60.000-figurines-pour-la-sortie-du-nouvel-album-dorelsan/104837109.html" target="_blank" rel="noopener">Virgule</a> et <a href="https://www.lequotidien.lu/luxembourg/tsume-art-les-figurines-qui-ont-seduit-orelsan/386808" target="_blank" rel="noopener">Le Quotidien</a>.</p>
     </div></article>
-    <article class="proj"><div class="tilt pic"><img alt="Télévision et micro en 3D, illustration"></div><div>
+    <article class="proj" id="moselle-tv"><div class="tilt pic"><img alt="Télévision et micro en 3D, illustration"></div><div>
       <p class="more">Prise de parole, Metztorii 2026</p><h2>Interview en direct sur Moselle TV</h2>
-      <p><b>Mon rôle :</b> porte-parole de Tsume Art pendant 7 minutes 15. J'y explique la fabrication d'une statue, les validations avec les ayants droit et les différentes gammes.</p>
+      <p><b>Mon rôle :</b> porte-parole de l'entreprise pendant 7 minutes 15. J'y explique la fabrication d'une statue, les validations avec les ayants droit et les différentes gammes.</p>
       <p style="margin-top:26px"><a class="btn" href="https://www.youtube.com/watch?v=QA94aft_aPg" target="_blank" rel="noopener">Voir l'interview</a></p>
     </div></article>
-    <article class="proj"><div class="tilt pic"><img alt="Ordinateur et téléphone en 3D, illustration"></div><div>
-      <p class="more">Maquette web, 2026</p><h2>Un nouveau site pour Tsume Art</h2>
+    <article class="proj" id="maquette"><div class="tilt pic"><img alt="Ordinateur et téléphone en 3D, illustration"></div><div>
+      <p class="more">Projet web, 2026</p><h2>Maquette d'un nouveau site</h2>
       <p>Prototype interactif de six pages, sur ordinateur et mobile : précommande, pages produit animées, recrutement et espace client avec programme de fidélité. Il n'a pas été mis en ligne.</p>
-      <p><b>Mon rôle :</b> concept des pages, direction artistique et choix finaux. Le code a été écrit par une IA, Claude, que j'ai dirigée du premier essai au prototype.</p>
+      <p><b>Mon rôle :</b> concept des pages, direction artistique et choix finaux. Le code a été écrit par une IA, que j'ai dirigée du premier essai au prototype.</p>
     </div></article>
   </div></section>
 </div>
 
 <div class="view" data-view="cv" data-title="CV · Enzo Tasselli" hidden>
-  <section class="top"><div class="wrap"><h1>CV et lettre</h1><p class="lead">En français et en anglais. <span lang="en">Available in French and English.</span></p></div></section>
+  <section class="top"><div class="wrap"><h1>CV et lettre</h1></div></section>
   <section style="padding-top:32px"><div class="wrap">
     <div class="docbar"><div class="tabs" id="doctabs" role="group" aria-label="Choisir un document"></div><a class="btn" id="docdl" href="docs/CV-Enzo-Tasselli-FR.pdf" download>Télécharger le PDF</a></div>
     <p class="mute" id="docmsg" role="status" hidden></p>
@@ -252,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 
 <section id="contact"><div class="wrap">
-  <div><h2>On en parle de vive voix ?</h2><p>Je cherche un CDI en communication, partenariats ou opérations. Je suis basé à Talange, entre Metz et Luxembourg, avec le permis B.</p></div>
+  <div><h2>On en parle de vive voix ?</h2><p>Je cherche un CDI. Je suis basé à Talange, entre Metz et Luxembourg, avec le permis B.</p></div>
   <ul class="lines">
     <li><div><small>E-mail</small><a href="mailto:enzo572001@gmail.com?subject=Proposition%20d%27entretien">enzo572001@gmail.com</a></div><button type="button" id="copy">Copier</button></li>
     <li><div><small>Téléphone</small><a href="tel:+33750401421">07 50 40 14 21</a></div></li>
@@ -303,11 +302,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   const route = () => {
     const h = location.hash.slice(1);
     if (h === 'contact') { document.getElementById('contact').scrollIntoView(); return; }
-    const v = views.find(x => x.dataset.view === h) || views[0];
+    // #orelsan, #moselle-tv et #maquette ouvrent Réalisations sur le bon projet.
+    const proj = h && document.querySelector(`.proj[id="${CSS.escape(h)}"]`);
+    const v = proj ? proj.closest('.view') : views.find(x => x.dataset.view === h) || views[0];
     views.forEach(x => { x.hidden = x !== v; });
     links.forEach(a => { if (a.hash === '#' + v.dataset.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = v.dataset.title;
-    scrollTo(0, 0);
+    if (proj) proj.scrollIntoView(); else scrollTo(0, 0);
   };
   addEventListener('hashchange', route);
   route();
@@ -322,15 +323,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     setTimeout(() => { copy.textContent = 'Copier'; }, 2000);
   });
 
-  const caps = [
-    "60 000 figurines pour l'album d'Orelsan : fiches produits, planning et relation avec les fans.",
-    "7 minutes 15 d'interview en direct comme porte-parole de Tsume Art, au salon Metztorii 2026.",
-    "Prototype de six pages : j'ai conçu et dirigé la maquette, une IA a écrit le code."
-  ];
+  const slugs = ['orelsan', 'moselle-tv', 'maquette'];
+  const caplink = document.getElementById('caplink');
   const btns = [...document.querySelectorAll('#pick button')];
   window.pickProject = (i, fromScene) => {
     btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    document.getElementById('cap').textContent = caps[i];
+    caplink.hash = slugs[i];
+    caplink.setAttribute('aria-label', 'Voir ce projet : ' + btns[i].textContent);
     if (!fromScene) window.turnTo?.(i);
   };
   btns.forEach((b, i) => b.addEventListener('click', () => window.pickProject(i)));
@@ -349,6 +348,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="scene.js?v=4"></script>
+<script src="scene.js?v=5"></script>
 </body>
 </html>
