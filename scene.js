@@ -1,4 +1,4 @@
-// Vitrine 3D de l'accueil : trois socles sur un plateau tournant.
+// Vitrine 3D de l'accueil : quatre socles sur un plateau tournant.
 // Sert aussi à produire les images des projets de la page Réalisations.
 (() => {
   const box = document.getElementById('scene');
@@ -57,15 +57,15 @@
   const screen = map => new T.MeshBasicMaterial({ map, toneMapped: false });
   const rr = (c, x, y, w, h, r, f) => { c.fillStyle = f; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); c.fill(); };
 
-  const table = new T.Group(), R = 2.05, items = [];
+  const table = new T.Group(), R = 2.05, N = 4, step = Math.PI * 2 / N, items = [];
   scene.add(table);
   const floor = add(scene, new T.CylinderGeometry(3.3, 3.36, .16, 96), mat(0x1a2550, .3, .3), 0, -.08);
   floor.castShadow = false;
   const edge = new T.Mesh(new T.TorusGeometry(3.32, .018, 12, 160), new T.MeshBasicMaterial({ color: 0x6f95ff, toneMapped: false }));
   edge.rotation.x = Math.PI / 2; scene.add(edge);
 
-  for (let i = 0; i < 3; i++) {
-    const a = i * Math.PI * 2 / 3, g = new T.Group();
+  for (let i = 0; i < N; i++) {
+    const a = i * step, g = new T.Group();
     g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); g.rotation.y = a;
     add(g, new T.CylinderGeometry(1.12, 1.18, .3, 72), mat(0xe9eefc, .32, .05, { clearcoat: .6 }), 0, .15);
     const ring = new T.Mesh(new T.TorusGeometry(1.14, .014, 10, 100), new T.MeshBasicMaterial({ color: 0x3d6bff, toneMapped: false }));
@@ -102,9 +102,46 @@
     });
   }
 
-  // 2. Télévision et micro
+  // 2. Statue neutre et sa boîte
   {
-    const o = items[1].o, tv = new T.Group(); tv.position.set(-.1, .78, -.2); tv.rotation.x = -.04; o.add(tv);
+    const o = items[1].o, pack = new T.Group(); pack.position.set(-.46, .66, -.34); pack.rotation.y = .22; o.add(pack);
+    const face = tex(512, 700, (c, w, h) => {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2f5cf0'); g.addColorStop(1, '#0f1a48'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(256, 270, 150, 0, 7); c.fill();
+      c.fillStyle = '#0b1020'; c.beginPath(); c.arc(256, 212, 46, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(206, 262); c.lineTo(306, 262); c.lineTo(372, 520); c.lineTo(140, 520); c.fill();
+      rr(c, 96, 566, 320, 78, 18, '#fff'); c.fillStyle = '#1a3ab4'; c.font = '800 46px Sora, sans-serif'; c.textAlign = 'center'; c.fillText('NOUVEAU', 256, 622);
+    });
+    const side = mat(0x1a2f86, .5);
+    add(pack, new T.BoxGeometry(.96, 1.32, .52), [side, side, side, side, new T.MeshStandardMaterial({ map: face, roughness: .5 }), side]);
+    const st = new T.Group(); st.position.set(.42, 0, .2); o.add(st);
+    add(st, new T.CylinderGeometry(.42, .46, .09, 48), mat(0x10131c, .25, .5, { clearcoat: .8 }), 0, .045);
+    const rock = add(st, new T.DodecahedronGeometry(.32, 0), mat(0x6b7690, .85), 0, .16); rock.scale.set(1, .5, .9);
+    const h = new T.Group(); h.position.y = .3; st.add(h);
+    const suit = mat(0xf4f6fb, .3, .05, { clearcoat: .8 }), gold = mat(0xffb400, .28, .6), skin = mat(0xe9b48e, .5);
+    [-1, 1].forEach(s => {
+      const leg = add(h, new T.CapsuleGeometry(.068, .3, 6, 16), mat(0x23336e, .45), s * .11, .2); leg.rotation.z = s * .16;
+      add(h, new T.SphereGeometry(.085, 24, 16), gold, s * .2, .72, 0);
+    });
+    const torso = add(h, new T.CapsuleGeometry(.145, .22, 8, 24), suit, 0, .58); torso.scale.z = .8;
+    const belt = add(h, new T.TorusGeometry(.132, .026, 10, 40), gold, 0, .43); belt.rotation.x = Math.PI / 2; belt.scale.y = .85;
+    const up = add(h, new T.CapsuleGeometry(.05, .32, 6, 14), suit, .3, .92); up.rotation.z = -.42;
+    add(h, new T.SphereGeometry(.068, 20, 14), skin, .39, 1.14);
+    const down = add(h, new T.CapsuleGeometry(.05, .24, 6, 14), suit, -.27, .56, .03); down.rotation.z = -.5;
+    add(h, new T.SphereGeometry(.15, 32, 24), skin, 0, .95);
+    const hair = add(h, new T.SphereGeometry(.162, 32, 16, 0, 7, 0, 1.5), mat(0x1a120e, .7), 0, .975); hair.rotation.x = -.25;
+    const cg = new T.PlaneGeometry(.62, .92, 14, 14), v = cg.attributes.position;
+    for (let i = 0; i < v.count; i++) {
+      const x = v.getX(i), y = v.getY(i), d = .46 - y;
+      v.setXYZ(i, x * (.55 + d * .75), y, -.12 - d * .24 + Math.sin(x * 16) * .03 * d);
+    }
+    cg.computeVertexNormals();
+    add(h, cg, mat(0x3d6bff, .55, 0, { side: T.DoubleSide }), 0, .3, -.03);
+  }
+
+  // 3. Télévision et micro
+  {
+    const o = items[2].o, tv = new T.Group(); tv.position.set(-.1, .78, -.2); tv.rotation.x = -.04; o.add(tv);
     add(tv, slab(1.62, 1.12, .62, .16, .05), mat(0x2f5cf0, .3, .05, { clearcoat: .9 }));
     add(tv, slab(1.3, .84, .06, .1, .02), mat(0x0a0d16, .25, .2), 0, .04, .31);
     const scr = tex(768, 480, (c, w, h) => {
@@ -124,9 +161,9 @@
     add(head, new T.CylinderGeometry(.095, .075, .05, 28), mat(0xff7a2f, .4), 0, .13);
   }
 
-  // 3. Ordinateur et téléphone
+  // 4. Ordinateur et téléphone
   {
-    const o = items[2].o, alu = mat(0xc4ccdc, .3, .85), lap = new T.Group(); lap.position.set(-.1, .03, -.02); o.add(lap);
+    const o = items[3].o, alu = mat(0xc4ccdc, .3, .85), lap = new T.Group(); lap.position.set(-.1, .03, -.02); o.add(lap);
     const base = add(lap, slab(1.7, 1.08, .06, .08, .015), alu, 0, 0, 0); base.rotation.x = -Math.PI / 2;
     const keys = tex(512, 320, (c, w, h) => { c.fillStyle = '#aab3c6'; c.fillRect(0, 0, w, h); for (let y = 0; y < 5; y++) for (let x = 0; x < 13; x++) rr(c, 12 + x * 38, 10 + y * 36, 32, 30, 5, '#1a2033'); rr(c, 156, 200, 200, 108, 10, '#98a2b8'); });
     const kb = add(lap, new T.PlaneGeometry(1.46, .88), new T.MeshStandardMaterial({ map: keys, roughness: .5 }), 0, .032, .01); kb.rotation.x = -Math.PI / 2; kb.castShadow = false;
@@ -148,7 +185,6 @@
   }
 
   let target = 0, rot = 0, mx = 0, my = 0, cx = 0, cy = 0, drag = null, visible = true, raf = 0, cur = 0, last = 0, shot = false;
-  const step = Math.PI * 2 / 3;
   const size = () => {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return false;
@@ -185,7 +221,8 @@
     gl.setPixelRatio(1); gl.setSize(1000, 800, false);
     const c2 = new T.PerspectiveCamera(26, 1.25, .1, 60); c2.position.set(1.1, 2.1, 8.4); c2.lookAt(0, .92, R);
     const keep = table.rotation.y;
-    pics.forEach((im, i) => {
+    pics.forEach(im => {
+      const i = +im.dataset.i;
       items.forEach((x, j) => { x.g.visible = i === j; });
       table.rotation.y = -i * step; gl.render(scene, c2); im.src = gl.domElement.toDataURL('image/png');
     });
@@ -210,7 +247,7 @@
     if (!drag) return;
     drag = null;
     const k = Math.round(-target / step); target = -k * step;
-    const i = (k % 3 + 3) % 3; if (i !== cur) { cur = i; window.pickProject(i, true); }
+    const i = (k % N + N) % N; if (i !== cur) { cur = i; window.pickProject(i, true); }
     wake();
   };
   box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
