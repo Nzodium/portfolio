@@ -281,7 +281,7 @@
     };
   }
 
-  // ---- 5. Projets personnels : une carte dépliée, ses repères, et une manette
+  // ---- 5. Projets indépendants : une carte dépliée, ses repères, et une manette
   {
     const r = room(0x14365a, 0x5fe0a0, 0), o = r.o;
     const land = [[180, 200], [300, 110], [470, 130], [560, 80], [730, 120], [860, 220], [830, 330], [900, 440], [780, 540], [610, 500], [500, 560], [330, 520], [250, 420], [130, 350]];

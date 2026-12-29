@@ -175,7 +175,7 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
         <a class="case" href="#sorties-produits"><i class="glass"></i><b>Sorties produits</b></a>
         <a class="case" href="#moselle-tv"><i class="glass"></i><b>Moselle TV</b></a>
         <a class="case" href="#maquette"><i class="glass"></i><b>Maquette du site</b></a>
-        <a class="case" href="#projets-personnels"><i class="glass"></i><b>Projets personnels</b></a>
+        <a class="case" href="#projets-independants"><i class="glass"></i><b>Projets indépendants</b></a>
       </div>
     </div>
   </div></section>
@@ -230,7 +230,7 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
   </div></section>
 </div>
 
-<div class="sub" id="sub" role="navigation" aria-label="Réalisations" hidden><div class="wrap"><a href="#collaborations">Collaborations</a><a href="#sorties-produits">Sorties produits</a><a href="#moselle-tv">Moselle TV</a><a href="#maquette">Maquette du site</a><a href="#projets-personnels">Projets personnels</a></div></div>
+<div class="sub" id="sub" role="navigation" aria-label="Réalisations" hidden><div class="wrap"><a href="#collaborations">Collaborations</a><a href="#sorties-produits">Sorties produits</a><a href="#moselle-tv">Moselle TV</a><a href="#maquette">Maquette du site</a><a href="#projets-independants">Projets indépendants</a></div></div>
 
 <div class="view" data-view="collaborations" data-group="realisations" data-title="Collaborations · Enzo Tasselli" hidden>
   <section class="pg"><div class="wrap">
@@ -296,11 +296,11 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
   </div></section>
 </div>
 
-<div class="view" data-view="projets-personnels" data-group="realisations" data-title="Projets personnels · Enzo Tasselli" hidden>
+<div class="view" data-view="projets-independants" data-group="realisations" data-title="Projets indépendants · Enzo Tasselli" hidden>
   <section class="pg"><div class="wrap">
     <article class="proj"><div class="tilt pic"><img data-i="4" alt="Carte dépliée, repères et manette de jeu en 3D, illustration"></div><div>
-      <h1>Projets personnels</h1>
-      <p class="lead">Un site, des vidéos et une campagne, en dehors de mon travail.</p>
+      <h1>Projets indépendants</h1>
+      <p class="lead">Un site, des vidéos et une campagne, en parallèle de mes postes.</p>
     </div></article>
     <div class="bento">
       <article class="tilt duo"><p class="n">2 300<small>fiches environ, en 3 langues</small></p><div><h2 class="h">Cheatlas.com</h2><p class="more">Co-création d'un guide GTA 6 et de son Discord</p>
@@ -315,9 +315,9 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
 <div class="view" data-view="cv" data-title="CV · Enzo Tasselli" hidden>
   <section class="top"><div class="wrap"><h1>CV et lettre de motivation</h1></div></section>
   <section style="padding-top:32px"><div class="wrap">
-    <div class="docbar"><div class="tabs" id="doctabs" role="group" aria-label="Choisir un document"></div><a class="btn" id="docdl" href="docs/CV-Enzo-Tasselli-FR.pdf?v=9" download>Télécharger le PDF</a></div>
+    <div class="docbar"><div class="tabs" id="doctabs" role="group" aria-label="Choisir un document"></div><a class="btn" id="docdl" href="docs/CV-Enzo-Tasselli-FR.pdf?v=10" download>Télécharger le PDF</a></div>
     <p class="mute" id="docmsg" role="status" hidden></p>
-    <img class="sheet" id="docimg" src="docs/CV-Enzo-Tasselli-FR.jpg?v=9" alt="CV d'Enzo Tasselli en français" width="1400" height="1981">
+    <img class="sheet" id="docimg" src="docs/CV-Enzo-Tasselli-FR.jpg?v=10" alt="CV d'Enzo Tasselli en français" width="1400" height="1981">
   </div></section>
 </div>
 
@@ -375,8 +375,8 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
     const all = [...tabs.children];
     cur = docs[all.indexOf(b)];
     all.forEach(x => x.setAttribute('aria-pressed', x === b));
-    docimg.src = `docs/${cur[0]}.jpg?v=9`; docimg.alt = cur[2];
-    dl.href = `docs/${cur[0]}.pdf?v=9`; dl.textContent = cur[3]; docmsg.hidden = true;
+    docimg.src = `docs/${cur[0]}.jpg?v=10`; docimg.alt = cur[2];
+    dl.href = `docs/${cur[0]}.pdf?v=10`; dl.textContent = cur[3]; docmsg.hidden = true;
   });
   // Sur claude.ai le téléchargement passe par la page hôte ; ailleurs, le lien suffit.
   if (window.claude?.use) {
