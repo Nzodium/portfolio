@@ -67,12 +67,12 @@ nav .btn{min-height:42px;padding:0 18px;margin-left:8px;box-shadow:inset 0 1px 0
 .tilt>*{transition:transform .25s ease-out}
 @media(hover:hover){.tilt:hover>*{transform:translateZ(18px)}.tilt:hover>.n{transform:translateZ(46px)}}
 .tilt .n{font:800 clamp(52px,7vw,92px)/.95 Sora,sans-serif;letter-spacing:-.05em;margin:0 0 4px;color:#fff}
-.tilt .n small{font:700 clamp(17px,1.6vw,20px) Sora,sans-serif;letter-spacing:0;margin-left:10px;color:var(--ice)}
+.tilt .n small{display:inline-block;font:700 clamp(17px,1.6vw,20px)/1.3 Sora,sans-serif;letter-spacing:0;color:var(--ice)}.tilt .n{column-gap:10px;display:flex;flex-wrap:wrap;align-items:baseline}
 .tilt h3{margin:14px 0 8px}
 .tilt p:last-child{margin:0}
-.a{grid-column:span 4}.b{grid-column:span 2}
+.a{grid-column:span 4}.b{grid-column:span 2}.c{grid-column:span 3}
 .a.bl{background:linear-gradient(140deg,#3d6bff,#1d3fc0)}.bl .mute,.bl .n small{color:#e3eaff}
-@media(max-width:900px){.a,.b{grid-column:span 6}}
+@media(max-width:900px){.a,.b,.c{grid-column:span 6}}
 
 .say{background:#eef2ff;color:#0b1020}
 blockquote{margin:0 0 22px;font:700 clamp(24px,3.2vw,40px)/1.25 Sora,sans-serif;letter-spacing:-.02em;max-width:26em;text-wrap:pretty}
@@ -167,10 +167,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2>Ce que je peux prendre en charge chez vous</h2>
     <p class="lead" style="margin-top:16px">Je l'ai déjà fait dans mon dernier poste.</p>
     <div class="bento">
-      <article class="tilt a bl"><p class="n">7<small>réseaux animés</small></p><h3>Faire vivre une marque en ligne</h3><p class="mute">Instagram, TikTok, YouTube, X, LinkedIn, Facebook et Discord, avec les campagnes e-mail.</p></article>
+      <article class="tilt a bl"><p class="n">583 000<small>abonnés sur Instagram et Facebook</small></p><h3>Faire vivre une marque en ligne</h3><p class="mute">J'écrivais les textes, je publiais et je répondais aux fans. Même travail sur TikTok, YouTube, X, LinkedIn et Discord.</p></article>
       <article class="tilt b"><p class="n">57<small>créateurs</small></p><h3>Trouver les bons créateurs</h3><p class="mute">Sélection sur la France, l'Europe, le Brésil et les USA pour un lancement de gamme.</p></article>
       <article class="tilt b"><p class="n">4<small>langues</small></p><h3>Gérer un site de vente</h3><p class="mute">Contenus en français, anglais, allemand et chinois, et référencement.</p></article>
-      <article class="tilt a"><p class="n">6<small>ayants droit</small></p><h3>Dialoguer avec de grandes licences</h3><p class="mute">J'ai participé aux échanges avec Toei Animation, Bandai Namco, Ubisoft, Sega, Ankama et Rainbow.</p></article>
+      <article class="tilt a"><p class="n">30<small>lancements en 15 mois</small></p><h3>Préparer une sortie de produit</h3><p class="mute">Fiches produits, planning, e-mails de préinscription et de rappel, vidéos et visuels.</p></article>
     </div>
   </div></section>
 
@@ -188,7 +188,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <h3>Tsume Art, Luxembourg</h3><p class="r">Assistant COO, communication, partenariats et influence</p>
         <ul>
           <li><b>Influence :</b> envois de produits à des créateurs, dont Inoxtag.</li>
-          <li><b>Salons et événements :</b> lancement de Neon by Tsume au Salon du Jouet de Nuremberg, statues Naruto présentées aux influenceurs à l'ouverture au Parc Spirou.</li>
+          <li><b>Salons et événements :</b> lancement de Neon by Tsume au Salon du Jouet de Nuremberg, statues Naruto présentées aux influenceurs à l'ouverture au Parc Spirou, stand à Japan Expo 2026.</li>
+          <li><b>Licences :</b> participation aux échanges avec Toei Animation, Bandai Namco, Ubisoft, Sega, Ankama et Rainbow.</li>
           <li><b>Opérations :</b> suivi des projets, freelances et contrats.</li>
         </ul><p class="mute" style="margin-top:14px">Poste terminé avec la fermeture de l'entreprise. <a class="more" href="#realisations">Voir les projets menés</a></p></div></li>
       <li><div class="when">2021 – 2024</div><div class="tilt">
@@ -219,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 
 <div class="view" data-view="realisations" data-title="Réalisations · Enzo Tasselli" hidden>
-  <section class="top"><div class="wrap"><h1>Réalisations</h1><p class="lead">Trois projets chez Tsume Art, avec mon rôle exact dans chacun.</p></div></section>
+  <section class="top"><div class="wrap"><h1>Réalisations</h1><p class="lead">Mes projets chez Tsume Art, avec mon rôle exact.</p></div></section>
   <section style="padding-top:12px"><div class="wrap">
     <article class="proj" id="orelsan"><div class="tilt pic"><img alt="Vinyle et quatre figurines en 3D, illustration"></div><div>
       <p class="more">Collaboration, novembre 2025</p><h2>Orelsan × Tsume Art</h2>
@@ -238,6 +239,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <p>Prototype interactif de six pages, sur ordinateur et mobile : précommande, pages produit animées, recrutement et espace client avec programme de fidélité. Il n'a pas été mis en ligne.</p>
       <p><b>Mon rôle :</b> concept des pages, direction artistique et choix finaux. Le code a été écrit par une IA, que j'ai dirigée du premier essai au prototype.</p>
     </div></article>
+    <h2 class="s">Concours, lancement et événement</h2>
+    <p class="lead">J'ai géré les collaborations et travaillé sur le lancement. Les chiffres sont publics, relevés le 29 décembre 2026.</p>
+    <div class="bento">
+      <article class="tilt c"><p class="n">6 017<small>commentaires</small></p><h3>Concours Glénat Manga × Tsume</h3><p class="mute">Un buste d'Ichigo à gagner pour la sortie de Bleach en édition Deluxe, en octobre 2026.</p><p><a class="more" href="https://www.instagram.com/glenatmanga/p/DeHloydlMsH/" target="_blank" rel="noopener">Voir la publication</a></p></article>
+      <article class="tilt c"><p class="n">2 256<small>commentaires</small></p><h3>Trois concours avec des créateurs</h3><p class="mute">Avec Otaku World Anime, wiizmane et zee.cosplay, pour toucher leurs communautés.</p></article>
+      <article class="tilt c"><p class="n">980<small>précommandes</small></p><h3>Sortie Solo Leveling</h3><p class="mute">En deux semaines, pour les statues Sung Jinwoo et Igris, en juillet 2026. Résultat de toute l'équipe.</p></article>
+      <article class="tilt c"><p class="n">2<small>jours à Paris</small></p><h3>Boutique éphémère NEON</h3><p class="mute">Chez Baron Collections, en avril 2026, avec des créateurs invités à découvrir la gamme.</p></article>
+    </div>
   </div></section>
 </div>
 
