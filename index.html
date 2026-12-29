@@ -136,6 +136,10 @@ footer{padding:24px max(4vw,18px);color:var(--mute);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .ideas{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}.ideas li{padding-left:16px;border-left:2px solid var(--ice)}.ideas b{display:block}
+#ig{--w:min(440px,calc(100vw - 24px));width:var(--w);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--s1);color:var(--ink);overflow:hidden}
+#ig::backdrop{background:rgba(4,6,12,.8)}
+.igbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px}.igbar .btn{min-height:42px;padding:0 18px}
+.igbox{height:min(calc(var(--w)*1.25 + 210px),calc(100dvh - 90px));background:#fff}.igbox iframe{display:block;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -249,7 +253,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <p class="lead">J'ai géré les collaborations et travaillé sur le lancement. Les chiffres sont publics, relevés le 29 décembre 2026.</p>
     <div class="bento">
       <article class="tilt c"><p class="n">6 017<small>commentaires</small></p><h3>Concours Glénat Manga × Tsume</h3><p class="mute">Un buste d'Ichigo à gagner pour la sortie de Bleach en édition Deluxe, en octobre 2026.</p><p><a class="more" href="https://www.instagram.com/glenatmanga/p/DeHloydlMsH/" target="_blank" rel="noopener">Voir la publication</a></p></article>
-      <article class="tilt c"><p class="n">2 151<small>j'aime</small></p><h3>Vidéo avec Artem Gutkowski, de Black Cabinet</h3><p class="mute">Réalisateur suivi par 651 000 abonnés sur YouTube. Je l'ai choisi pour développer la marque en Europe de l'Est, et j'ai tout géré jusqu'à la vidéo Instagram sur la gamme NEON, en mai 2026.</p><p><a class="more" href="https://www.instagram.com/artgutkowski/p/DYSXwecsgRH/" target="_blank" rel="noopener">Voir la vidéo</a></p></article>
+      <article class="tilt c"><p class="n">2 151<small>j'aime</small></p><h3>Vidéo avec Artem Gutkowski, de Black Cabinet</h3><p class="mute">Réalisateur suivi par 651 000 abonnés sur YouTube. Je l'ai choisi pour développer la marque en Europe de l'Est, et j'ai tout géré jusqu'à la vidéo Instagram sur la gamme NEON, en mai 2026.</p><p style="margin-top:20px"><a class="btn" data-ig="DYSXwecsgRH" href="https://www.instagram.com/artgutkowski/p/DYSXwecsgRH/" target="_blank" rel="noopener">▶︎&nbsp; Lire la vidéo NEON</a></p></article>
       <article class="tilt b"><p class="n">2 256<small>commentaires</small></p><h3>Trois concours avec des créateurs</h3><p class="mute">Avec Otaku World Anime, wiizmane et zee.cosplay, pour toucher leurs communautés.</p></article>
       <article class="tilt b"><p class="n">980<small>précommandes</small></p><h3>Sortie Solo Leveling</h3><p class="mute">En deux semaines, pour les statues Sung Jinwoo et Igris, en juillet 2026. Résultat de toute l'équipe.</p></article>
       <article class="tilt b"><p class="n">2<small>jours à Paris</small></p><h3>Boutique éphémère NEON</h3><p class="mute">Chez Baron Collections, en avril 2026, avec des créateurs invités à découvrir la gamme.</p></article>
@@ -276,6 +280,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </main>
 <footer><div class="wrap"><span>© 2026 Enzo Tasselli</span><a href="https://linktr.ee/enzo572001" target="_blank" rel="noopener">linktr.ee/enzo572001</a></div></footer>
 
+<dialog id="ig" aria-label="Vidéo NEON d'Artem Gutkowski">
+  <div class="igbar"><a class="more" target="_blank" rel="noopener">Ouvrir sur Instagram</a><button type="button" class="btn">Fermer</button></div>
+  <div class="igbox"></div>
+</dialog>
+
+<script>
+{
+  // Lecteur officiel d'Instagram : chargé seulement au clic, retiré à la fermeture
+  const dlg = document.getElementById('ig'), box = dlg.querySelector('.igbox');
+  document.querySelectorAll('[data-ig]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !dlg.showModal) return;
+    e.preventDefault();
+    dlg.querySelector('a').href = a.href;
+    const f = document.createElement('iframe');
+    f.src = `https://www.instagram.com/p/${a.dataset.ig}/embed/`;
+    f.title = 'Lecteur Instagram'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    box.replaceChildren(f);
+    dlg.showModal();
+  }));
+  dlg.querySelector('button').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => box.replaceChildren());
+}
+</script>
 <script>
 {
   const docs = [
