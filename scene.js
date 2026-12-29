@@ -1,4 +1,4 @@
-// Vitrine de collection : quatre cases éclairées, une par catégorie, chacune ouvre sa page.
+// Vitrine de collection : cinq cases éclairées, une par catégorie, chacune ouvre sa page.
 // Sert aussi à produire les images des pages de Réalisations.
 (() => {
   const box = document.getElementById('scene');
@@ -281,6 +281,54 @@
     };
   }
 
+  // ---- 5. Projets personnels : une carte dépliée, ses repères, et une manette
+  {
+    const r = room(0x14365a, 0x5fe0a0, 0), o = r.o;
+    const land = [[180, 200], [300, 110], [470, 130], [560, 80], [730, 120], [860, 220], [830, 330], [900, 440], [780, 540], [610, 500], [500, 560], [330, 520], [250, 420], [130, 350]];
+    const chart = tex(1024, 640, (c, w, h) => {
+      const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#1a4fc4'); g.addColorStop(1, '#0f3596'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      const shore = k => { c.beginPath(); land.forEach(([x, y], i) => { const n = land[(i + 1) % land.length], f = (a, m) => m + (a - m) * k, X = f(x, 512), Y = f(y, 320), nx = f(n[0], 512), ny = f(n[1], 320); if (!i) c.moveTo((X + f(land[land.length - 1][0], 512)) / 2, (Y + f(land[land.length - 1][1], 320)) / 2); c.quadraticCurveTo(X, Y, (X + nx) / 2, (Y + ny) / 2); }); c.closePath(); };
+      shore(1.16); c.fillStyle = '#2f6fe0'; c.fill(); shore(1); c.fillStyle = '#f2c37a'; c.fill(); shore(.88); c.fillStyle = '#3fa56c'; c.fill();
+      c.fillStyle = '#237a4b'; [[330, 230, 62], [410, 270, 44], [700, 420, 58], [640, 455, 38]].forEach(([x, y, q]) => { c.beginPath(); c.arc(x, y, q, 0, 7); c.fill(); });
+      c.fillStyle = '#2f6fe0'; c.beginPath(); c.ellipse(560, 240, 70, 34, .3, 0, 7); c.fill();
+      c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 15; c.beginPath(); c.moveTo(250, 330); c.bezierCurveTo(400, 420, 480, 330, 560, 380); c.bezierCurveTo(660, 440, 720, 280, 800, 260); c.stroke();
+      c.strokeStyle = '#ff5a14'; c.lineWidth = 15; c.setLineDash([2, 27]); c.beginPath(); c.moveTo(300, 455); c.bezierCurveTo(420, 520, 520, 440, 520, 330); c.bezierCurveTo(520, 180, 640, 150, 740, 190); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 16; c.strokeRect(20, 20, w - 40, h - 40);
+    });
+    // la carte, pliée en accordéon, posée debout au fond
+    const W = 1.98, H = 1.24, flatMap = new T.PlaneGeometry(W, H, 6, 1), fp = flatMap.attributes.position;
+    for (let i = 0; i < fp.count; i++) fp.setZ(i, (i % 7) % 2 ? .1 : 0);
+    const mg = flatMap.toNonIndexed(); mg.computeVertexNormals();
+    const map = group(o, 0, .74, -.62); map.rotation.x = -.16;
+    add(map, mg, new T.MeshStandardMaterial({ map: chart, roughness: .7, side: T.DoubleSide, envMapIntensity: .35, emissive: 0xffffff, emissiveMap: chart, emissiveIntensity: .1 }));
+    // repères
+    const pinG = lathe([[.001, 0], [.02, .05], [.075, .17], [.115, .27], [.125, .34], [.11, .41], [.07, .46], [.001, .48]], 40);
+    const pins = [[-.4, -.2, .85, 0x1f4fff], [.46, .24, 1.12, 0xff4a0c]].map(([x, y, k, col]) => {
+      const g = group(map, x, y, .15); g.scale.setScalar(k); add(g, pinG, mat(col, .4, 0, { clearcoat: .6, envMapIntensity: .35 }));
+      const e = add(g, new T.SphereGeometry(.056, 24, 16), mat(0xffffff, .3), 0, .335, .1); e.scale.z = .6; e.castShadow = false; g.userData.y = y; return g;
+    });
+    // manette
+    const pad = group(o, -.02, .36, .32), sh = new T.Shape();
+    sh.moveTo(-.28, .27); sh.lineTo(.28, .27);
+    sh.bezierCurveTo(.5, .29, .55, .14, .6, -.06); sh.bezierCurveTo(.68, -.34, .64, -.44, .53, -.44); sh.bezierCurveTo(.41, -.44, .36, -.19, .23, -.16);
+    sh.lineTo(-.23, -.16); sh.bezierCurveTo(-.36, -.19, -.41, -.44, -.53, -.44); sh.bezierCurveTo(-.64, -.44, -.68, -.34, -.6, -.06); sh.bezierCurveTo(-.55, .14, -.5, .29, -.28, .27);
+    const shell = new T.ExtrudeGeometry(sh, { depth: .07, bevelSize: .055, bevelThickness: .065, bevelSegments: 8, curveSegments: 20 }); shell.translate(0, 0, -.035);
+    add(pad, shell, mat(0xdfe3ee, .35, .02, { clearcoat: .7 }));
+    const ink = mat(0x141a2c, .4, .1, { clearcoat: .5 }), F = .1;
+    add(pad, slab(.34, .19, .03, .035, .008), ink, 0, .17, F + .004);
+    [-1, 1].forEach(k => {
+      const base = add(pad, new T.CylinderGeometry(.105, .11, .03, 36), ink, k * .2, -.07, F + .01); base.rotation.x = Math.PI / 2;
+      const cap = add(pad, new T.CylinderGeometry(.078, .062, .075, 32), mat(0x2b3350, .45, .1, { clearcoat: .4 }), k * .2, -.07, F + .055); cap.rotation.x = Math.PI / 2;
+      const sho = add(pad, slab(.26, .1, .1, .035, .015), ink, k * .4, .28, -.03); sho.rotation.z = -k * .1;
+    });
+    [[.17, .055], [.055, .17]].forEach(([w, h]) => add(pad, slab(w, h, .035, .012, .006), ink, -.41, .1, F + .014));
+    [[0, .075, 0xffa000], [.075, 0, 0xff4a0c], [0, -.075, 0x1f4fff], [-.075, 0, 0x12a05e]].forEach(([x, y, col]) => { const b = add(pad, new T.CylinderGeometry(.034, .034, .035, 24), mat(col, .3, 0, { clearcoat: 1 }), .41 + x, .1 + y, F + .014); b.rotation.x = Math.PI / 2; });
+    r.tick = (dt, t) => {
+      pins.forEach((g, i) => { g.position.y = g.userData.y + Math.abs(Math.sin(t / 620 + i * 1.3)) * (.03 + r.h * .09); });
+      pad.rotation.set(-.62 + r.h * .16, Math.sin(t / 2300) * .16 + r.h * .22, Math.sin(t / 1900) * .035); pad.position.y = .4 + .025 * Math.sin(t / 900) + r.h * .05;
+    };
+  }
+
   // ---- caméra « fenêtre » : la façade de la case reste fixe, l'intérieur bouge en profondeur
   const cam = new T.PerspectiveCamera(30, A, .1, 30);
   const look = (x, y) => {
@@ -303,12 +351,12 @@
   const draw = (t, all) => {
     gl.setScissorTest(true);
     rooms.forEach((r, i) => {
-      const q = rects[i]; if (!q || !(all || i === hot || (i - turn + 4) % 4 < per)) return;
+      const q = rects[i]; if (!q || !(all || i === hot || (i - turn + rooms.length) % rooms.length < per)) return;
       gl.setViewport(q.x, q.H - q.y - q.h, q.w, q.h); gl.setScissor(q.x, q.H - q.y - q.h, q.w, q.h);
       const sway = still ? 0 : Math.sin(t / 2800 + i * 1.4) * .22;
       look(cx * 1.5 + sway, .42 - cy * .7); gl.render(r.s, cam);
     });
-    gl.setScissorTest(false); turn = (turn + per) % 4;
+    gl.setScissorTest(false); turn = (turn + per) % rooms.length;
   };
   const step = (dt, t) => rooms.forEach((r, i) => { r.h += ((i === hot ? 1 : 0) - r.h) * (1 - Math.exp(-dt / 180)); r.key.intensity = 2.3 + r.h * 1.1; r.tick(dt, t); });
   const frame = t => {

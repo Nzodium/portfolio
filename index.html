@@ -52,14 +52,15 @@ nav .btn{min-height:42px;padding:0 18px;margin-left:8px;box-shadow:inset 0 1px 0
 .ok{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}
 .ok::before{content:"";width:10px;height:10px;border-radius:50%;background:#58e08f;box-shadow:0 0 0 5px rgba(88,224,143,.18);flex:none}
 .stage{align-self:center;padding-block:28px}
-#scene{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#scene{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.case{grid-column:span 2}.case:nth-of-type(-n+2){grid-column:span 3}
 #scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;pointer-events:none}
 .case{display:block;border-radius:20px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 44px -18px rgba(0,0,0,.85);transition:box-shadow .2s}
 .glass{display:block;aspect-ratio:5/4;border-radius:20px 20px 0 0;background:linear-gradient(#1b2a5e,#0e1530)}.on .glass{background:none}
 .case b{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 18px;border-radius:0 0 20px 20px;background:linear-gradient(#232a3d,#161b29);border-top:1px solid rgba(255,255,255,.2);font:700 17px/1.2 Sora,sans-serif}
 .case b::after{content:"→";color:var(--ice);transition:transform .2s}
 .case:hover,.case:focus-visible{box-shadow:0 0 0 2px var(--ice),0 28px 60px -14px rgba(61,107,255,.55)}.case:hover b::after,.case:focus-visible b::after{transform:translateX(4px)}
-@media(max-width:600px){#scene{gap:10px}.case b{padding:8px 11px;gap:4px;font-size:13.5px;letter-spacing:-.02em;min-height:50px}}
+@media(min-width:601px){.case:nth-of-type(n+3) b{padding:8px 12px;gap:4px;font-size:14px;letter-spacing:-.02em}}
+@media(max-width:600px){#scene{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.case,.case:nth-of-type(2){grid-column:span 1}.case:first-of-type{grid-column:1/-1}.case b{padding:8px 11px;gap:4px;font-size:13.5px;letter-spacing:-.02em;min-height:50px}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero .txt{padding-bottom:8px}.hero{background:radial-gradient(110% 45% at 50% 72%,#1b2c66 0,#0e1530 55%,transparent 100%)}}
 
 /* relief */
@@ -109,7 +110,7 @@ blockquote{margin:0 0 22px;font:700 clamp(24px,3.2vw,40px)/1.25 Sora,sans-serif;
 .pic img:not([src]){visibility:hidden}
 .proj h1{font-size:clamp(36px,4.4vw,60px);margin:8px 0 18px}.pg{padding-top:clamp(24px,3vw,40px)}
 .sub{padding:22px max(4vw,18px) 0}.sub .wrap{display:flex;flex-wrap:wrap;gap:8px}.sub a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font-weight:600;font-size:16px;text-decoration:none;text-align:center}.sub a:hover{color:var(--ink)}.sub a[aria-current]{background:#fff;color:#0b1020}.sub[hidden]{display:none}
-@media(max-width:700px){.sub .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sub a{padding:8px 6px;font-size:15px}}
+@media(max-width:700px){.sub .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sub a{padding:8px 6px;font-size:15px}.sub a:last-child{grid-column:1/-1}}
 .h{font-size:clamp(20px,2vw,26px);line-height:1.2}.tilt .h{margin:14px 0 8px}.duo .h{margin-top:0}.src{font-size:15px;margin-top:16px}.ideas{gap:10px}
 .play{display:block;cursor:pointer}.play::after{content:"";position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231a3ab4'/%3E%3C/svg%3E") 54% 50%/46px no-repeat;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .2s}.play:hover::after{transform:scale(1.08)}
 .duo{grid-column:1/-1;scroll-margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;align-items:center}.duo h3{margin-top:0}@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -174,6 +175,7 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
         <a class="case" href="#sorties-produits"><i class="glass"></i><b>Sorties produits</b></a>
         <a class="case" href="#moselle-tv"><i class="glass"></i><b>Moselle TV</b></a>
         <a class="case" href="#maquette"><i class="glass"></i><b>Maquette du site</b></a>
+        <a class="case" href="#projets-personnels"><i class="glass"></i><b>Projets personnels</b></a>
       </div>
     </div>
   </div></section>
@@ -214,12 +216,6 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
         <h3>Case&amp;Co Immobilier, Italie</h3><p class="r">Stage en communication</p>
         <ul><li>Annonces, visuels, réseaux sociaux et supports imprimés.</li></ul></div></li>
     </ol>
-    <h2 class="s">Projets personnels</h2>
-    <div class="bento" style="margin-top:0">
-      <article class="tilt duo" id="cheatlas"><p class="n">2 300<small>fiches environ, en 3 langues</small></p><div><h3 class="h">Cheatlas, un guide de GTA 6 en ligne</h3><p>Site que j'ai co-créé, fait par des fans : carte, histoire, véhicules, secrets et astuces, en français, anglais et espagnol.</p><p class="mute">Avec sa communauté Discord, et sans budget média.</p><p class="sees"><a class="see" href="https://cheatlas.com/fr" target="_blank" rel="noopener">Ouvrir cheatlas.com ↗</a></p></div></article>
-      <div class="tilt c"><h3 style="margin-top:0">YouTube et Twitch</h3><p class="mute">Création de contenu, direct, animation d'audience, montage et formats courts.</p></div>
-      <div class="tilt c"><h3 style="margin-top:0">Communication politique</h3><p class="mute">Campagne municipale 2025-2026.</p></div>
-    </div>
     <h2 class="s">Formation</h2>
     <div class="g3">
       <div class="tilt"><p class="r more">2022 – 2024</p><h3>Master management stratégique digital</h3><p class="mute">Négociance Business School, Metz</p></div>
@@ -234,7 +230,7 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
   </div></section>
 </div>
 
-<div class="sub" id="sub" role="navigation" aria-label="Réalisations" hidden><div class="wrap"><a href="#collaborations">Collaborations</a><a href="#sorties-produits">Sorties produits</a><a href="#moselle-tv">Moselle TV</a><a href="#maquette">Maquette du site</a></div></div>
+<div class="sub" id="sub" role="navigation" aria-label="Réalisations" hidden><div class="wrap"><a href="#collaborations">Collaborations</a><a href="#sorties-produits">Sorties produits</a><a href="#moselle-tv">Moselle TV</a><a href="#maquette">Maquette du site</a><a href="#projets-personnels">Projets personnels</a></div></div>
 
 <div class="view" data-view="collaborations" data-group="realisations" data-title="Collaborations · Enzo Tasselli" hidden>
   <section class="pg"><div class="wrap">
@@ -296,6 +292,22 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
       <article class="tilt b"><p class="n">21<small>figurines</small></p><h3>Choisir sa figurine comme un personnage de jeu vidéo</h3><p class="mute">Une grille de figurines qui s'animent, à la souris, au doigt ou à la manette.</p></article>
       <article class="tilt b"><p class="n">4<small>étapes</small></p><h3>Suivre la fabrication de sa statue</h3><p class="mute">L'avancement des créations et les étapes de production, dès l'accueil.</p></article>
       <article class="tilt b"><p class="n">43<small>succès</small></p><h3>Récompenser les collectionneurs</h3><p class="mute">Des succès à débloquer et 8 rangs, selon les pièces possédées.</p></article>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" data-view="projets-personnels" data-group="realisations" data-title="Projets personnels · Enzo Tasselli" hidden>
+  <section class="pg"><div class="wrap">
+    <article class="proj"><div class="tilt pic"><img data-i="4" alt="Carte dépliée, repères et manette de jeu en 3D, illustration"></div><div>
+      <h1>Projets personnels</h1>
+      <p class="lead">Un site, des vidéos et une campagne, en dehors de mon travail.</p>
+    </div></article>
+    <div class="bento">
+      <article class="tilt duo"><p class="n">2 300<small>fiches environ, en 3 langues</small></p><div><h2 class="h">Cheatlas.com</h2><p class="more">Co-création d'un guide GTA 6 et de son Discord</p>
+        <ul class="ideas"><li><b>Contenu</b>Carte, histoire, véhicules, secrets et astuces, triés à la main.</li><li><b>Lecture</b>Un mode Discovery, sans spoiler.</li><li><b>Communauté</b>Un serveur Discord lié au site, sans budget média.</li></ul>
+        <p class="sees"><a class="see" href="https://cheatlas.com/fr" target="_blank" rel="noopener">Ouvrir cheatlas.com ↗</a></p></div></article>
+      <article class="tilt c"><h2 class="h" style="margin-top:0">YouTube et Twitch</h2><p class="mute">Création de contenu, direct, animation d'audience, montage et formats courts.</p></article>
+      <article class="tilt c"><h2 class="h" style="margin-top:0">Communication politique</h2><p class="mute">Campagne municipale 2025-2026.</p></article>
     </div>
   </div></section>
 </div>
@@ -427,6 +439,6 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="scene.js?v=9"></script>
+<script src="scene.js?v=10"></script>
 </body>
 </html>
