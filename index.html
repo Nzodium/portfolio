@@ -288,9 +288,9 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
 <div class="view" data-view="cv" data-title="CV · Enzo Tasselli" hidden>
   <section class="top"><div class="wrap"><h1>CV et lettre de motivation</h1></div></section>
   <section style="padding-top:32px"><div class="wrap">
-    <div class="docbar"><div class="tabs" id="doctabs" role="group" aria-label="Choisir un document"></div><a class="btn" id="docdl" href="docs/CV-Enzo-Tasselli-FR.pdf?v=8" download>Télécharger le PDF</a></div>
+    <div class="docbar"><div class="tabs" id="doctabs" role="group" aria-label="Choisir un document"></div><a class="btn" id="docdl" href="docs/CV-Enzo-Tasselli-FR.pdf?v=9" download>Télécharger le PDF</a></div>
     <p class="mute" id="docmsg" role="status" hidden></p>
-    <img class="sheet" id="docimg" src="docs/CV-Enzo-Tasselli-FR.jpg?v=8" alt="CV d'Enzo Tasselli en français" width="1400" height="1981">
+    <img class="sheet" id="docimg" src="docs/CV-Enzo-Tasselli-FR.jpg?v=9" alt="CV d'Enzo Tasselli en français" width="1400" height="1981">
   </div></section>
 </div>
 
@@ -348,8 +348,8 @@ details{margin-top:20px}summary.see{cursor:pointer;list-style:none}summary.see::
     const all = [...tabs.children];
     cur = docs[all.indexOf(b)];
     all.forEach(x => x.setAttribute('aria-pressed', x === b));
-    docimg.src = `docs/${cur[0]}.jpg?v=8`; docimg.alt = cur[2];
-    dl.href = `docs/${cur[0]}.pdf?v=8`; dl.textContent = cur[3]; docmsg.hidden = true;
+    docimg.src = `docs/${cur[0]}.jpg?v=9`; docimg.alt = cur[2];
+    dl.href = `docs/${cur[0]}.pdf?v=9`; dl.textContent = cur[3]; docmsg.hidden = true;
   });
   // Sur claude.ai le téléchargement passe par la page hôte ; ailleurs, le lien suffit.
   if (window.claude?.use) {
