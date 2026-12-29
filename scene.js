@@ -1,5 +1,5 @@
-// Vitrine de collection : quatre cases éclairées, une par catégorie, chacune ouvre sa partie de Réalisations.
-// Sert aussi à produire les images des projets de la page Réalisations.
+// Vitrine de collection : quatre cases éclairées, une par catégorie, chacune ouvre sa page.
+// Sert aussi à produire les images des pages de Réalisations.
 (() => {
   const box = document.getElementById('scene');
   if (!window.THREE || !box) return;
@@ -323,7 +323,7 @@
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
-  // Images de la page Réalisations, prises avec les mêmes cases.
+  // Images des pages de Réalisations, prises avec les mêmes cases.
   const shots = () => {
     if (shot) return; shot = true;
     gl.setPixelRatio(1); gl.setSize(1000, 800, false); gl.setViewport(0, 0, 1000, 800);
@@ -332,7 +332,7 @@
   };
   step(16, 900);
   if (size()) { draw(900, true); box.classList.add('on'); wake(); }
-  const need = () => { if (!document.querySelector('[data-view=realisations]').hidden) setTimeout(shots, 30); };
+  const need = () => { if (document.querySelector('.view:not([hidden]) .pic')) setTimeout(shots, 30); };
   addEventListener('hashchange', need); need();
 
   new ResizeObserver(() => { if (size()) { box.classList.add('on'); draw(last || 900, true); wake(); } }).observe(box);
